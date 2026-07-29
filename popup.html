@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Application Counter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="header">
+      <div>
+        <p class="eyebrow" id="dateLabel">Today</p>
+        <h1 class="brand">Apply Daily</h1>
+      </div>
+      <button type="button" class="ghost-btn" id="editTargetsBtn" title="Edit today's targets" hidden>
+        Edit targets
+      </button>
+    </header>
+
+    <!-- Setup / edit targets -->
+    <section class="panel" id="setupView" hidden>
+      <p class="lede">Set how many applications you want to send today. You can change this anytime.</p>
+      <form id="setupForm" class="setup-form">
+        <label class="field">
+          <span>PhD programs</span>
+          <input type="number" min="0" max="99" name="phd" value="0" />
+        </label>
+        <label class="field">
+          <span>MS programs</span>
+          <input type="number" min="0" max="99" name="ms" value="0" />
+        </label>
+        <label class="field">
+          <span>Fellowships</span>
+          <input type="number" min="0" max="99" name="fellowship" value="0" />
+        </label>
+        <label class="field">
+          <span>Jobs</span>
+          <input type="number" min="0" max="99" name="job" value="0" />
+        </label>
+        <div class="setup-actions">
+          <button type="submit" class="primary-btn" id="saveTargetsBtn">Start counting</button>
+          <button type="button" class="ghost-btn" id="cancelSetupBtn" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Main counters -->
+    <section class="panel" id="mainView" hidden>
+      <div class="progress-block">
+        <div class="progress-meta">
+          <span id="progressText">0 of 0 done</span>
+          <span id="remainingText">0 left</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="counters" id="counters"></div>
+
+      <section class="notes">
+        <div class="notes-head">
+          <h2>Application notes</h2>
+          <button type="button" class="ghost-btn" id="toggleNoteFormBtn">+ Add note</button>
+        </div>
+
+        <form class="note-form" id="noteForm" hidden>
+          <label class="field">
+            <span>Category</span>
+            <select name="category" id="noteCategory" required>
+              <option value="phd">PhD program</option>
+              <option value="ms">MS program</option>
+              <option value="fellowship">Fellowship</option>
+              <option value="job">Job</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Opportunity</span>
+            <input type="text" name="text" id="noteText" maxlength="200" placeholder="e.g. Stanford CS PhD" required />
+          </label>
+          <div class="setup-actions">
+            <button type="submit" class="primary-btn">Save note</button>
+            <button type="button" class="ghost-btn" id="cancelNoteBtn">Cancel</button>
+          </div>
+        </form>
+
+        <ul class="note-list" id="noteList"></ul>
+        <p class="empty-notes" id="emptyNotes">No notes yet. Log where you applied.</p>
+      </section>
+
+      <button type="button" class="ghost-btn reset-day" id="newDayBtn">Start a new day</button>
+    </section>
+  </div>
+
+  <!-- Congrats overlay -->
+  <div class="celebrate" id="celebrate" hidden>
+    <div class="celebrate-card">
+      <p class="celebrate-kicker">Daily target hit</p>
+      <h2>You did it.</h2>
+      <p id="celebrateMessage">Every application on today's list is done. Keep the momentum.</p>
+      <button type="button" class="primary-btn" id="dismissCelebrateBtn">Keep going</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
